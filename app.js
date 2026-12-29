@@ -60,13 +60,13 @@ document.querySelectorAll('.railway-board svg').forEach(svg=>{
 ;document.querySelectorAll('.project-card').forEach((card,i)=>{
  const id=['govgrid','railway','freshcart','bmi'][i]
  const img=new Image()
- img.alt=card.querySelector('h3').textContent+' project screenshot'
+ img.alt=card.querySelector('h3').textContent+' project preview'
  img.onload=()=>{
  const a=document.createElement('a')
  a.className='photo-open';a.href=img.src;a.target='_blank';a.rel='noopener';a.append(img)
  card.firstElementChild.replaceWith(a)
  }
- fetch('./photos/'+id+'.png',{method:'HEAD'}).then(r=>{if(r.ok)img.src=r.url}).catch(()=>{})
+ img.src='./photos/'+id+'.png'
 })
 const shareButton=document.getElementById('share')
 shareButton.onclick=async()=>{
